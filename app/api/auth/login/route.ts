@@ -3,7 +3,13 @@ import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/utils/supabase/server'
 
 export async function POST(request: NextRequest) {
-  const body = await request.json()
+  let body: any
+  try {
+    body = await request.json()
+  } catch (e) {
+    return NextResponse.json({ error: 'Invalid or missing JSON body' }, { status: 400 })
+  }
+
   const { email, password } = body
 
   if (!email || !password) {
@@ -13,7 +19,7 @@ export async function POST(request: NextRequest) {
     )
   }
 
-  const supabase = createClient(cookies())
+  const supabase = await createClient()
   const { data, error } = await supabase.auth.signInWithPassword({
     email,
     password,
