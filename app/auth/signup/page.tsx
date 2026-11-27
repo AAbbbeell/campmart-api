@@ -120,4 +120,4 @@ export default function SignUp() {
     </div>
   )
 }
-123456
+1234567
