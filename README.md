@@ -35,3 +35,25 @@ The easiest way to deploy your Next.js app is to use the [Vercel Platform](https
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
 # campmart-api
+
+## Media uploads
+
+`POST /api/media` uploads a file to the Supabase Storage bucket named `media`.
+The request must be authenticated and use `multipart/form-data` with a `file`
+field. Files are limited to 10 MB and supported image, video, and audio types.
+Objects are stored under the authenticated user's ID.
+
+Create the `media` bucket in Supabase Storage and configure its Storage policies
+to allow authenticated users to upload only to an object path beginning with
+their own user ID.
+
+Example:
+
+```bash
+curl -X POST http://localhost:3000/api/media \
+  -H "Cookie: <your-auth-cookie>" \
+  -F "file=@./photo.jpg"
+```
+
+Successful responses return the bucket, object path, content type, and file
+size. Use the returned path with Supabase Storage to retrieve the object.
