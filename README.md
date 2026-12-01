@@ -57,4 +57,3 @@ curl -X POST http://localhost:3000/api/media \
 
 Successful responses return the bucket, object path, content type, and file
 size. Use the returned path with Supabase Storage to retrieve the object.
-1234567
