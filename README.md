@@ -57,3 +57,11 @@ curl -X POST http://localhost:3000/api/media \
 
 Successful responses return the bucket, object path, content type, and file
 size. Use the returned path with Supabase Storage to retrieve the object.
+
+## Paystack integration tester
+
+Open `/paystack-test` in the app to send a JSON request to a same-origin payment
+API route and inspect its status, duration, and response. Enter your route path,
+choose an HTTP method, and adjust the sample payload to match your integration.
+The tester does not call Paystack directly; keep the Paystack secret key on the
+server and use test credentials while developing.
