@@ -234,4 +234,4 @@ export default function PaystackTestPage() {
     </main>
   )
 }
-123456
+1234567
